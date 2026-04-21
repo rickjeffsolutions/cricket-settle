@@ -1,0 +1,137 @@
+# cricket-settle gitignore
+# started this properly after Yusuf kept committing his .env files AGAIN
+# laatste keer dat ik dit zeg, Yusuf
+
+# ----------------------------
+# secrets / env garbage
+# ----------------------------
+.env
+.env.*
+.env.local
+.env.*.local
+*.env
+env.json
+secrets.json
+config.secret.json
+
+# the specific ones that should never have existed (you know who you are)
+.env.yusuf
+.env.backup
+.env.real
+.env.prod_real
+.env.actual
+.env.final
+.env.final2
+.env.FINAL_v2
+.env.use_this_one
+.env.no_really_use_this
+.env.old
+.env.2024
+.env.2025
+.env.kopie
+.env.bak
+.env.DO_NOT_COMMIT
+# seventeen. SEVENTEEN. ich fasse es nicht.
+
+# api keys someone left in plaintext (CR-2291, still not fixed)
+**/api_keys.txt
+**/keys.json
+**/stripe_keys*
+**/twilio*local*
+
+# ----------------------------
+# build artifacts
+# ----------------------------
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.dylib
+
+# node (yes we have a node component, don't ask)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+yarn-debug.log*
+.pnp.*
+.yarn/cache
+.yarn/unplugged
+
+# ----------------------------
+# IDE garbage
+# ----------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# jetbrains — Priya keep your stuff out of git svp
+*.iml
+*.ipr
+*.iws
+.idea/workspace.xml
+
+# ----------------------------
+# test / coverage
+# ----------------------------
+.coverage
+coverage/
+coverage.xml
+htmlcov/
+.pytest_cache/
+*.log
+logs/
+
+# ----------------------------
+# data / model weights
+# they are BIG and they are not for git. gebruik git-lfs als je moet.
+# ----------------------------
+*.pkl
+*.h5
+*.hdf5
+*.parquet
+*.feather
+data/raw/
+data/processed/
+models/weights/
+checkpoints/
+
+# ----------------------------
+# misc local stuff
+# ----------------------------
+scratch/
+tmp/
+TODO_local.md
+notes_*.txt
+.hypothesis/
+*.pid
+
+# Rashida asked about the db dumps — yes, those too
+*.sql.gz
+*.dump
+db_backup*/
+
+# local override configs — these are NEVER for production
+config.local.*
+*.override.json
+
+# terraform state (JIRA-8827, never merge state files again)
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# docker local overrides
+docker-compose.override.yml
+
+# этот файл тоже не нужен никому
+*.retry
